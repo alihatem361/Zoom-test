@@ -14,6 +14,11 @@ Set:
 
 - `NEXT_PUBLIC_API_URL` — full URL to the backend endpoint, e.g.
   - `https://your-zoom-api.vercel.app/api/create-meeting`
+- `NEXT_PUBLIC_ZOOM_SDK_KEY` — Zoom Meeting SDK Client ID (public)
+
+Optional:
+
+- `NEXT_PUBLIC_SIGNATURE_API_URL` — full URL to the signature endpoint. If not set, the app derives it from `NEXT_PUBLIC_API_URL`.
 
 ## Local development
 
@@ -30,4 +35,4 @@ Open http://localhost:3000 and click **Create Zoom Meeting**.
 vercel --prod
 ```
 
-Then set `NEXT_PUBLIC_API_URL` in the Vercel Dashboard and redeploy.
+Then set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_ZOOM_SDK_KEY` in the Vercel Dashboard and redeploy.

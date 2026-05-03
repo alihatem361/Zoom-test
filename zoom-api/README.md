@@ -3,7 +3,7 @@
 Standalone backend service for creating **instant Zoom meetings**.
 
 - Runtime: Vercel Serverless Functions
-- Endpoint: `POST /api/create-meeting`
+- Endpoints: `POST /api/create-meeting`, `POST /api/generate-signature`
 - CORS: enabled (cross-origin requests allowed)
 
 ## API
@@ -19,7 +19,23 @@ Request body (optional):
 Response:
 
 ```json
-{ "id": 123, "topic": "My Meeting", "join_url": "https://..." }
+{ "id": 123, "topic": "My Meeting", "join_url": "https://...", "password": "..." }
+```
+
+### `POST /api/generate-signature`
+
+Generates a Zoom **Meeting SDK JWT** (signature) for the Web Meeting SDK (Component View).
+
+Request body:
+
+```json
+{ "meetingNumber": "123456789", "role": 0 }
+```
+
+Response:
+
+```json
+{ "signature": "<jwt>" }
 ```
 
 ## Environment variables
@@ -29,6 +45,11 @@ Set these on Vercel (Project → Settings → Environment Variables):
 - `ZOOM_ACCOUNT_ID`
 - `ZOOM_CLIENT_ID`
 - `ZOOM_CLIENT_SECRET`
+
+Meeting SDK (for signature generation):
+
+- `ZOOM_SDK_KEY`
+- `ZOOM_SDK_SECRET`
 
 For local dev, copy the example file:
 

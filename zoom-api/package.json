@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node -e \"console.log('zoom-api: no build step')\"",
     "vercel:dev": "vercel dev --listen 3001",
-    "lint": "node --check api/create-meeting.js && node --check lib/zoom.js"
+    "lint": "node --check api/create-meeting.js && node --check api/generate-signature.js && node --check lib/zoom.js"
   },
   "dependencies": {
     "cors": "^2.8.5"

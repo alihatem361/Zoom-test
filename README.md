@@ -3,7 +3,7 @@
 This repo contains **two isolated projects** that work together:
 
 - `zoom-api/` — standalone backend deployed on Vercel (Serverless Functions) that generates a Zoom access token (Server-to-Server OAuth) and creates an **instant meeting**.
-- `zoom-client/` — Next.js 15 + React 19 frontend that calls the backend and displays the returned `join_url`.
+- `zoom-client/` — Next.js 15 + React 19 frontend that calls the backend, then **embeds the meeting** inside the page using the Zoom Meeting SDK (Component View).
 
 ## Prerequisites
 
@@ -20,6 +20,7 @@ npm install
 # create a local env file (do NOT commit it)
 cp .env.example .env
 # set ZOOM_ACCOUNT_ID / ZOOM_CLIENT_ID / ZOOM_CLIENT_SECRET in .env
+# also set ZOOM_SDK_KEY / ZOOM_SDK_SECRET for Meeting SDK signatures
 vercel dev --listen 3001
 ```
 
@@ -30,6 +31,7 @@ cd zoom-client
 npm install
 cp .env.local.example .env.local
 # set NEXT_PUBLIC_API_URL=http://localhost:3001/api/create-meeting
+# also set NEXT_PUBLIC_ZOOM_SDK_KEY
 npm run dev
 ```
 
@@ -48,7 +50,8 @@ vercel --prod
 Then set Environment Variables in the Vercel Dashboard:
 
 - **zoom-api**: `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, `ZOOM_CLIENT_SECRET`
-- **zoom-client**: `NEXT_PUBLIC_API_URL` (point to your deployed backend endpoint)
+- **zoom-api**: plus `ZOOM_SDK_KEY`, `ZOOM_SDK_SECRET` (for `/api/generate-signature`)
+- **zoom-client**: `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_ZOOM_SDK_KEY`
 
 Redeploy after setting env vars.
 

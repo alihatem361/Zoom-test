@@ -44,6 +44,7 @@ export default async function handler(req, res) {
       id: meeting?.id,
       topic: meeting?.topic,
       join_url: meeting?.join_url,
+      password: meeting?.password,
     });
   } catch (error) {
     const status = typeof error?.status === "number" ? error.status : 500;
