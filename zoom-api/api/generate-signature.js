@@ -82,7 +82,8 @@ export default async function handler(req, res) {
     const roleRaw = req.body?.role;
 
     if (
-      (typeof meetingNumber !== "string" && typeof meetingNumber !== "number") ||
+      (typeof meetingNumber !== "string" &&
+        typeof meetingNumber !== "number") ||
       String(meetingNumber).trim().length === 0
     ) {
       return res

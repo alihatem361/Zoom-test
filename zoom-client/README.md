@@ -1,6 +1,8 @@
 # zoom-client
 
-Minimal Next.js 15 + React 19 frontend that calls the external `zoom-api` backend to create an instant Zoom meeting.
+Minimal Next.js 14 + React 18 frontend that calls the external `zoom-api` backend to create a Zoom meeting and embed it in the page.
+
+Note: `@zoom/meetingsdk@6.0.0` is not currently compatible with React 19 (it throws runtime errors like `ReactCurrentOwner`), so this project stays on React 18.
 
 ## Environment variables
 

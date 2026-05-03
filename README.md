@@ -2,8 +2,10 @@
 
 This repo contains **two isolated projects** that work together:
 
-- `zoom-api/` — standalone backend deployed on Vercel (Serverless Functions) that generates a Zoom access token (Server-to-Server OAuth) and creates an **instant meeting**.
-- `zoom-client/` — Next.js 15 + React 19 frontend that calls the backend, then **embeds the meeting** inside the page using the Zoom Meeting SDK (Component View).
+- `zoom-api/` — standalone backend deployed on Vercel (Serverless Functions) that generates a Zoom access token (Server-to-Server OAuth) and creates a meeting configured to be joinable from the embedded client.
+- `zoom-client/` — Next.js 14 + React 18 frontend that calls the backend, then **embeds the meeting** inside the page using the Zoom Meeting SDK (Component View).
+
+Why React 18? `@zoom/meetingsdk@6.0.0` is not currently compatible with React 19.
 
 ## Prerequisites
 

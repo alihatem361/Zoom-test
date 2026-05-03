@@ -78,9 +78,8 @@ export default function ZoomEmbedded({
         throw new Error("Signature API did not return a signature");
       }
 
-      const { default: ZoomMtgEmbedded } = await import(
-        "@zoom/meetingsdk/embedded"
-      );
+      const { default: ZoomMtgEmbedded } =
+        await import("@zoom/meetingsdk/embedded");
 
       const client = ZoomMtgEmbedded.createClient();
 
@@ -103,7 +102,21 @@ export default function ZoomEmbedded({
     join().catch((e) => {
       if (cancelled) return;
       setStatus("error");
-      setError(e instanceof Error ? e.message : "Unknown Zoom error");
+
+      const message =
+        e instanceof Error
+          ? e.message
+          : typeof e === "string"
+            ? e
+            : (() => {
+                try {
+                  return JSON.stringify(e);
+                } catch {
+                  return "Unknown Zoom error";
+                }
+              })();
+
+      setError(message);
     });
 
     return () => {

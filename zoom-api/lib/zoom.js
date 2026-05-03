@@ -69,13 +69,20 @@ export const createInstantZoomMeeting = async (accessToken, options = {}) => {
       ? options.topic.trim()
       : "Instant Zoom Meeting";
 
-  // Minimal payload to avoid validation errors (no placeholder emails/hosts).
+  const startTime = new Date(Date.now() + 60_000).toISOString();
+
+  // Scheduled meeting with Join Before Host so attendees can join immediately.
   const payload = {
     topic,
-    type: 1, // 1 = Instant Meeting
+    type: 2, // 2 = Scheduled Meeting
+    start_time: startTime,
+    duration: 60,
     settings: {
       host_video: true,
       participant_video: true,
+      join_before_host: true,
+      jbh_time: 0,
+      waiting_room: false,
     },
   };
 

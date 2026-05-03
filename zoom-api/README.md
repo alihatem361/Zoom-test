@@ -1,6 +1,6 @@
 # zoom-api
 
-Standalone backend service for creating **instant Zoom meetings**.
+Standalone backend service for creating Zoom meetings that can be joined from the embedded Meeting SDK client.
 
 - Runtime: Vercel Serverless Functions
 - Endpoints: `POST /api/create-meeting`, `POST /api/generate-signature`
@@ -19,8 +19,15 @@ Request body (optional):
 Response:
 
 ```json
-{ "id": 123, "topic": "My Meeting", "join_url": "https://...", "password": "..." }
+{
+  "id": 123,
+  "topic": "My Meeting",
+  "join_url": "https://...",
+  "password": "..."
+}
 ```
+
+Note: To support immediate joining from the embedded Meeting SDK (role=0), meetings are created with **Join Before Host** enabled.
 
 ### `POST /api/generate-signature`
 
